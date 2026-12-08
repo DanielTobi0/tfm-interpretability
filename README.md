@@ -23,7 +23,14 @@ Eight open-weight TFMs were compared on six TabArena datasets (three classificat
   - 95% of the other TFMs' attributions fall inside EpICL's 90% interval.
   - Cross-model disagreement tracks posterior uncertainty (rank correlation 0.89).
 
-![Pairwise agreement between TFMs](paper/figures/rq1_heatmap_spearman.png)
+![Pairwise agreement between TFMs](docs/figures/rq1_heatmap_spearman.png)
+
+## Notebooks
+
+Start here if you want to see the findings rather than read the code:
+
+- [`notebooks/01_findings_walkthrough.ipynb`](notebooks/01_findings_walkthrough.ipynb): all three research questions, recomputed from the released Shapley values, with per-model examples. Runs on a CPU in about a minute.
+- [`notebooks/02_explain_a_tfm_yourself.ipynb`](notebooks/02_explain_a_tfm_yourself.ipynb): runs a real TFM (TabICLv2) on your CPU, computes exact Shapley values with `shapiq`, and compares them with the eight study models.
 
 ## Models
 
@@ -61,15 +68,15 @@ install details, gating, and fine-tuning support.
 ## Layout
 
 ```
+notebooks/              findings walkthrough + explain-a-TFM-yourself (with a compact data copy)
 tfm_interp/models/      one adapter per TFM + registry
 tfm_interp/data/        TabArena (OpenML suite 457) loading, paired instance/background selection
 tfm_interp/explain/     value functions, exact/KernelSHAP via shapiq, job runner
 tfm_interp/bayes/       EpICL posterior Shapley values
 tfm_interp/analysis/    agreement metrics, statistics, figures
 scripts/                dataset selection, model checks, experiment runner, aggregation, figures
-configs/                experiment grids (reduced.yaml = the configuration used in the paper)
+configs/                experiment grids (reduced.yaml = the configuration used in the study)
 envs/, docker/          GPU environments (main + limix)
-paper/                  venue-agnostic LaTeX (NeurIPS/ICLR/ICML 2023, AAAI-23, arXiv)
 tests/                  unit tests
 ```
 
@@ -98,11 +105,10 @@ python -m venv .venv
 5. **Analyse:**
    ```bash
    python scripts/aggregate.py --root results --out analysis_out
-   python scripts/make_figures.py --analysis analysis_out --paper paper
+   python scripts/make_figures.py --analysis analysis_out --paper figures_out
    ```
-6. **Build the paper:** put the official 2023 style files in `paper/venues/styles/`, then run `bash paper/build_local.sh` with [Tectonic](https://tectonic-typesetting.github.io) (no TeX Live needed). On a machine with TeX Live, `bash paper/build_all.sh` also works.
 
-The configuration in the paper uses 6 datasets (d ≤ 9), 8 models, both value functions,
+The configuration used in the study has 6 datasets (d ≤ 9), 8 models, both value functions,
 50 explained instances and 2 seeds. It took about 19 GPU-hours on one RTX 4090.
 
 ## License

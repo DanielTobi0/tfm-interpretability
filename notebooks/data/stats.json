@@ -1,0 +1,163 @@
+{
+  "rq1": {
+    "spearman_local_all": [
+      0.8873638785486985,
+      0.8773142428891064,
+      0.8972616595941889
+    ],
+    "top3_local_all": [
+      0.8829583333333333,
+      0.8756485863095237,
+      0.8900430803571429
+    ],
+    "spearman_local_imputation": [
+      0.9019158163265305,
+      0.8893764172335601,
+      0.9137364335317459
+    ],
+    "top3_local_imputation": [
+      0.9045357142857142,
+      0.8956468750000001,
+      0.9135840773809523
+    ],
+    "spearman_local_recontext": [
+      0.8728119407708661,
+      0.858269446349028,
+      0.8871453262222689
+    ],
+    "top3_local_recontext": [
+      0.8613809523809524,
+      0.8520651785714285,
+      0.8708699404761904
+    ],
+    "spearman_local_classification": [
+      0.8665361471200723,
+      0.8508117323842941,
+      0.8821813631065012
+    ],
+    "top3_local_classification": [
+      0.8822142857142856,
+      0.8740892857142856,
+      0.8904354166666666
+    ],
+    "spearman_local_regression": [
+      0.9081916099773244,
+      0.8985046414399094,
+      0.9179099844104308
+    ],
+    "top3_local_regression": [
+      0.8837023809523811,
+      0.8725455357142858,
+      0.8948989583333333
+    ],
+    "spearman_global_all": [
+      0.9317182247835156,
+      0.9187853415716538,
+      0.9440180475360781
+    ],
+    "share_local_pairs_top3_set_differs": 0.2311011904761905,
+    "floor_spearman_context_subsample": [
+      0.9093917891031127,
+      0.9043281040500255,
+      0.9143237868539662
+    ],
+    "floor_spearman_seed": [
+      0.989394329079676,
+      0.9879668588552043,
+      0.9906856402991683
+    ],
+    "friedman_consensus": {
+      "friedman_stat": 10.277777777777771,
+      "p_value": 0.17337092708640134,
+      "mean_ranks": {
+        "causilo-1.5": 5.083333333333333,
+        "inpriora": 4.75,
+        "kumo-tabular-l": 3.5833333333333335,
+        "lattice": 4.0,
+        "limix-2": 4.166666666666667,
+        "seldon": 3.3333333333333335,
+        "tabfm": 5.5,
+        "tabpfn-3.5": 5.583333333333333
+      },
+      "nemenyi_cd": 3.030878449614413,
+      "n_blocks": 12
+    },
+    "mixed_effects": {
+      "params": {
+        "Intercept": 0.8810880848979161,
+        "C(task)[T.regression]": 0.04165546285722996,
+        "C(game)[T.recontext]": -0.02910387555566463,
+        "Group Var": 2.0248774108107743
+      },
+      "pvalues": {
+        "Intercept": 2.1485503884682087e-76,
+        "C(task)[T.regression]": 0.5354322198318211,
+        "C(game)[T.recontext]": 3.6371392520916777e-06,
+        "Group Var": 0.16324927592340965
+      }
+    },
+    "cross_vs_floor_context_subsample": {
+      "blocks_cross_below_floor": 9,
+      "n_blocks": 12,
+      "wilcoxon_p": 0.09228515625
+    },
+    "cross_vs_floor_seed": {
+      "blocks_cross_below_floor": 12,
+      "n_blocks": 12,
+      "wilcoxon_p": 0.00048828125
+    },
+    "share_instances_target_class_differs": {
+      "blood-transfusion-service-center": 0.0,
+      "maternal_health_risk": 0.02,
+      "website_phishing": 0.0
+    }
+  },
+  "rq2": {
+    "within_spearman_tabicl-v2": [
+      0.9818690476190477,
+      0.9764435515873016,
+      0.986373015873016
+    ],
+    "within_spearman_tabpfn-3.5": [
+      0.9217500000000001,
+      0.9100237103174603,
+      0.9320405753968253
+    ],
+    "cross_zeroshot": [
+      0.880797619047619,
+      0.8633667658730159,
+      0.8978222222222221
+    ],
+    "cross_finetuned": [
+      0.8827539682539683,
+      0.8666241071428572,
+      0.897601884920635
+    ],
+    "cross_zs_vs_ft_wilcoxon_p": 0.4697265625
+  },
+  "rq3": {
+    "share_inside_all": [
+      0.9481388888888889,
+      0.921971875,
+      0.9741538194444445
+    ],
+    "share_inside_by_dataset": {
+      "airfoil_self_noise": 0.9902500000000001,
+      "concrete_compressive_strength": 0.999375,
+      "healthcare_insurance_expenses": 0.8547916666666666
+    },
+    "ci_width_mean_by_dataset": {
+      "airfoil_self_noise": 0.2942717358713844,
+      "concrete_compressive_strength": 0.32627274363860637,
+      "healthcare_insurance_expenses": 0.09180359833536385
+    },
+    "mean_function_inside_ci": 1.0,
+    "share_features_sign_certain": 0.5915789473684211,
+    "spearman_cross_sd_vs_ci_width": 0.8940092623517123,
+    "mean_ratio_cross_sd_to_ci_width": 0.08751725570083745,
+    "share_instances_top1_prob_ge_0.9": 0.6733333333333333,
+    "epicl_top1_prob_when_models_agree": 0.9220746268656715,
+    "epicl_top1_prob_when_models_disagree": 0.5931250000000001,
+    "corr_kumo_sv_vs_epicl_post_mean": 0.998612996001178
+  }
+}
