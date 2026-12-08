@@ -1,0 +1,25 @@
+datasets:
+- task_id: 363625
+  name: concrete_compressive_strength
+  task: regression
+  n_features: 8
+- task_id: 363675
+  name: healthcare_insurance_expenses
+  task: regression
+  n_features: 6
+- task_id: 363612
+  name: airfoil_self_noise
+  task: regression
+  n_features: 5
+- task_id: 363707
+  name: website_phishing
+  task: classification
+  n_features: 9
+- task_id: 363685
+  name: maternal_health_risk
+  task: classification
+  n_features: 6
+- task_id: 363621
+  name: blood-transfusion-service-center
+  task: classification
+  n_features: 4

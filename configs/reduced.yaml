@@ -1,0 +1,34 @@
+# Budget run (~$12 of Vast.ai credit): 6 small datasets (<= 9 features, exact Shapley),
+# all 8 study models, 2 seeds for RQ1, 1 seed for the context-subsample noise floor,
+# RQ2 and RQ3. Datasets can be added later; finished jobs are never rerun.
+
+datasets_file: configs/datasets_reduced.yaml
+folds: [0]
+seeds: [0, 1]
+n_explain: 50
+n_background: 20
+max_train: 10000
+exact_max_players: 12
+budget: 2048
+games: [imputation, recontext]
+
+stages:
+  zeroshot:          # RQ1
+    models: [inpriora, seldon, tabpfn-3.5, lattice, causilo-1.5, kumo-tabular-l, tabfm, limix-2]
+  noise:             # RQ1 noise floor: 80% context subsample
+    models: [inpriora, seldon, tabpfn-3.5, lattice, causilo-1.5, kumo-tabular-l, tabfm, limix-2]
+    context_frac: 0.8
+    seeds: [0]
+  finetuned:         # RQ2
+    models: [tabpfn-3.5, tabicl-v2]
+    zeroshot_also: [tabicl-v2]
+    finetune_kwargs: {}
+    seeds: [0]
+
+posterior:           # RQ3 (regression datasets only)
+  n_background: 16
+  n_draws: 500
+  exact_max_players: 8
+  budget: 400
+  max_joint_rows: 8192
+  seeds: [0]

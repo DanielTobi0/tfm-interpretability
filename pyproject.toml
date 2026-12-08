@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tfm-interp"
+version = "0.1.0"
+description = "Do different tabular foundation models give different Shapley values? (shapiq study)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "shapiq>=1.9",
+    "openml",
+    "pyarrow",
+    "pyyaml",
+    "statsmodels",
+    "matplotlib",
+    "seaborn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["tfm_interp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

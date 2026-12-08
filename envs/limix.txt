@@ -1,0 +1,5 @@
+# envs/limix: Python 3.12, torch 2.9.1 (LimiX pins it; Causilo needs >=2.13, so separate env).
+torch==2.9.1
+-e .
+ldm-limix>=2.0
+huggingface_hub

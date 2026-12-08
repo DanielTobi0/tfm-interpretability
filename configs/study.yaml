@@ -1,0 +1,30 @@
+# Experiment grid. scripts/run_experiment.py expands each stage into jobs and runs
+# only the models whose adapter.env matches --env (one environment per container).
+
+datasets_file: configs/datasets.yaml   # written by scripts/select_datasets.py
+folds: [0]
+seeds: [0, 1, 2]
+n_explain: 100
+n_background: 50
+max_train: 10000
+exact_max_players: 12
+budget: 2048
+games: [imputation, recontext]
+
+stages:
+  zeroshot:          # RQ1
+    models: [causilo-1.5, limix-2, kumo-tabular-l, seldon, tabpfn-3.5, inpriora, lattice, tabfm]
+  noise:             # RQ1 noise floor: same model, context subsample, different seed
+    models: [causilo-1.5, limix-2, kumo-tabular-l, seldon, tabpfn-3.5, inpriora, lattice, tabfm]
+    context_frac: 0.8
+  finetuned:         # RQ2: models with an official fine-tuning API
+    models: [tabpfn-3.5, tabicl-v2]
+    zeroshot_also: [tabicl-v2]   # needs a zero-shot baseline too (not in the top 10)
+    finetune_kwargs: {}
+
+posterior:           # RQ3 (regression datasets only)
+  n_background: 16
+  n_draws: 500
+  exact_max_players: 8
+  budget: 400
+  max_joint_rows: 8192
