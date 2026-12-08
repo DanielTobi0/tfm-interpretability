@@ -23,8 +23,6 @@ paper/out/
 paper/build_*/
 docs/drive_folders.json
 *.tar
-/Do_TFMs_Agree_on_Feature_Importance_preprint.pdf
-/TrustTFM_submission_anonymous.pdf
 
 # Kept locally, not published
 /paper/
