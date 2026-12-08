@@ -10,6 +10,21 @@ All explanations are computed with [`shapiq`](https://github.com/mmschlk/shapiq)
 | **RQ2** | Does fine-tuning change a TFM's attributions, and do fine-tuned TFMs converge? |
 | **RQ3** | How wide are credible intervals on Shapley values from [EpICL](https://arxiv.org/abs/2612.04473) posterior draws, and does cross-TFM disagreement fall inside them? |
 
+## Main findings
+
+Eight open-weight TFMs were compared on six TabArena datasets (three classification, three regression), using exact Shapley values and two value functions.
+
+- **RQ1:** global importance mostly agrees.
+  - All 8 models name the same top feature on every dataset (mean global Spearman 0.93).
+  - Local explanations agree less: mean Spearman 0.89, and the top-3 feature sets differ for 23% of model pairs.
+  - That is clearly more than seed noise (0.99), but about the same as re-running one model on 80% of its context (0.91).
+- **RQ2:** fine-tuning changes attributions, strongly for TabPFN-3.5 (0.92 vs. zero-shot) and barely for TabICLv2 (0.98). The fine-tuned models do **not** converge: they agree at 0.88 both before and after.
+- **RQ3:** EpICL credible intervals on Shapley values are wide.
+  - 95% of the other TFMs' attributions fall inside EpICL's 90% interval.
+  - Cross-model disagreement tracks posterior uncertainty (rank correlation 0.89).
+
+![Pairwise agreement between TFMs](paper/figures/rq1_heatmap_spearman.png)
+
 ## Models
 
 | Model | Package | Used in |

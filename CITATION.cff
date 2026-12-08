@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "Do Tabular Foundation Models Agree on Feature Importance?"
+type: software
+authors:
+  - family-names: "Adejumobi"
+    given-names: "Daniel Tobi"
+    affiliation: "ML Collective"
+repository-code: "https://github.com/DanielTobi0/tfm-interpretability"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-08
+keywords:
+  - tabular foundation models
+  - explainability
+  - Shapley values
+  - shapiq
+  - TabArena
+  - Bayesian uncertainty

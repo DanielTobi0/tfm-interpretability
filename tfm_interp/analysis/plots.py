@@ -170,19 +170,23 @@ def fig_finetuning(within: pd.DataFrame, cross_zs: pd.DataFrame, cross_ft: pd.Da
     plt.close(fig)
 
 
-def fig_posterior(post: pd.DataFrame, coverage: pd.DataFrame, path) -> None:
-    """RQ3: (a) 90% CI width per feature; (b) share of each model's SVs inside the band."""
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6))
+def fig_posterior(spread: pd.DataFrame, coverage: pd.DataFrame, path) -> None:
+    """RQ3: (a) cross-model spread vs EpICL credible-interval width, per (instance, feature);
+    (b) share of each model's SVs inside the EpICL 90% band, per dataset."""
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7))
     ax = axes[0]
-    datasets = sorted(post.dataset.unique())
+    datasets = sorted(spread.dataset.unique())
     for k, ds in enumerate(datasets):
-        d = post[post.dataset == ds].groupby("feature")[["sv_ci_width", "sv_post_mean"]].agg(
-            {"sv_ci_width": "mean", "sv_post_mean": lambda s: s.abs().mean()})
-        ax.plot(d.sv_post_mean, d.sv_ci_width, "o", ms=4, color=SERIES[k], label=ds)
-    ax.set_xlabel("Mean $|\\phi|$ (posterior mean)")
-    ax.set_ylabel("Mean 90% CI width")
-    ax.set_title("(a) Credible-interval width per feature", color=TEXT)
-    ax.legend(frameon=False, fontsize=6)
+        d = spread[spread.dataset == ds]
+        ax.plot(d.sv_ci_width, d.cross_sd, "o", ms=2.5, alpha=0.5, color=SERIES[k], label=ds,
+                markeredgewidth=0)
+    lim = float(spread.sv_ci_width.max()) * 1.05
+    ax.set_xlim(0, lim)
+    ax.set_ylim(0, float(spread.cross_sd.max()) * 1.1)
+    ax.set_xlabel("EpICL 90% credible-interval width")
+    ax.set_ylabel("sd of $\phi$ across the 8 TFMs")
+    ax.set_title("(a) Disagreement grows with uncertainty", color=TEXT)
+    ax.legend(frameon=False, fontsize=6, markerscale=2)
     ax.grid(color=GRID, lw=0.5)
     ax = axes[1]
     models = [m for m in MODEL_ORDER if m in set(coverage.model)]
@@ -193,7 +197,7 @@ def fig_posterior(post: pd.DataFrame, coverage: pd.DataFrame, path) -> None:
         ax.bar(x + (k - len(datasets) / 2) * w + w / 2, c, width=w * 0.9, color=SERIES[k], label=ds)
     ax.axhline(0.9, color=TEXT2, lw=0.8, ls="--")
     ax.set_xticks(x, [short(m) for m in models], rotation=45, ha="right")
-    ax.set_ylabel("Share of SVs inside EpICL 90% CI")
+    ax.set_ylabel("Share inside EpICL 90% CI")
     ax.set_ylim(0, 1)
     ax.set_title("(b) Other TFMs inside the uncertainty band", color=TEXT)
     fig.tight_layout()
