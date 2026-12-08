@@ -100,7 +100,7 @@ python -m venv .venv
    python scripts/aggregate.py --root results --out analysis_out
    python scripts/make_figures.py --analysis analysis_out --paper paper
    ```
-6. **Build the paper:** run `bash paper/build_all.sh` on a machine with TeX Live and the venue style files.
+6. **Build the paper:** put the official 2023 style files in `paper/venues/styles/`, then run `bash paper/build_local.sh` with [Tectonic](https://tectonic-typesetting.github.io) (no TeX Live needed). On a machine with TeX Live, `bash paper/build_all.sh` also works.
 
 The configuration in the paper uses 6 datasets (d ≤ 9), 8 models, both value functions,
 50 explained instances and 2 seeds. It took about 19 GPU-hours on one RTX 4090.
