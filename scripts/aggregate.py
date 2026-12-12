@@ -1,4 +1,4 @@
-"""Collect all job parquets and compute the RQ1/RQ2/RQ3 agreement tables.
+"""Collect all job parquets and compute the RQ1/RQ2 agreement tables.
 
     python scripts/aggregate.py --root results --out analysis_out
 
@@ -8,7 +8,6 @@ Outputs (CSV):
 - noise_floor.csv                same-model agreement across seeds / context subsamples
 - rq2_within.csv                 pre vs post fine-tuning, same model
 - rq2_cross.csv                  cross-model agreement after fine-tuning
-- rq3_coverage.csv               share of other TFMs' SVs inside EpICL credible intervals
 """
 
 from __future__ import annotations
@@ -73,13 +72,6 @@ def main() -> None:
         mixed = pd.concat([zs[~zs.model.isin(models)], ft.assign(model=ft.model + "+ft")])
         per_cell(mixed, "model", CELL).to_csv(out / "rq2_ft_vs_zeroshot_others.csv", index=False)
 
-    post_files = sorted((root / "posterior").rglob("*.parquet"))
-    if post_files and not zs.empty:
-        from tfm_interp.bayes.posterior_shapley import coverage_of_other_models
-
-        post = pd.concat([pd.read_parquet(f) for f in post_files], ignore_index=True)
-        post.to_parquet(out / "posterior_all.parquet", index=False)
-        coverage_of_other_models(post, zs).to_csv(out / "rq3_coverage.csv", index=False)
     print("written to", out)
 
 

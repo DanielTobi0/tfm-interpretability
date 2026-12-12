@@ -1,7 +1,6 @@
 """Expand configs/study.yaml into jobs and run those whose model lives in --env.
 
     python scripts/run_experiment.py --stage zeroshot --env main
-    python scripts/run_experiment.py --stage posterior            # RQ3, EpICL
     python scripts/run_experiment.py --stage zeroshot --models tabicl-v2 --datasets 0 --dry-run
 
 Finished jobs are skipped (their parquet exists), so a killed instance can just rerun.
@@ -59,25 +58,6 @@ def expand_jobs(cfg: dict, stage: str) -> list[Job]:
     return jobs
 
 
-def run_posterior(cfg: dict, root: Path, dry_run: bool) -> None:
-    from tfm_interp.bayes.posterior_shapley import PosteriorJob, run_posterior_job
-
-    p = cfg["posterior"]
-    for ds in cfg["datasets"]:
-        if ds["task"] != "regression":
-            continue
-        for fold in cfg["folds"]:
-            for seed in cfg.get("seeds_override") or p.get("seeds", cfg["seeds"]):
-                job = PosteriorJob(task_id=ds["task_id"], fold=fold, seed=seed,
-                                   n_explain=cfg["n_explain"], n_background=p["n_background"],
-                                   n_draws=p["n_draws"], exact_max_players=p["exact_max_players"],
-                                   budget=p["budget"], max_joint_rows=p["max_joint_rows"],
-                                   max_train=cfg["max_train"])
-                print(job)
-                if not dry_run:
-                    _guarded(lambda: run_posterior_job(job, root), job, root)
-
-
 def _guarded(fn, job, root: Path) -> None:
     try:
         print("done:", fn())
@@ -91,7 +71,7 @@ def _guarded(fn, job, root: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/study.yaml")
-    ap.add_argument("--stage", required=True, choices=["zeroshot", "noise", "finetuned", "posterior"])
+    ap.add_argument("--stage", required=True, choices=["zeroshot", "noise", "finetuned"])
     ap.add_argument("--env", default=None, help="only models whose adapter.env matches")
     ap.add_argument("--models", nargs="*", default=None)
     ap.add_argument("--datasets", nargs="*", type=int, default=None, help="indices into the dataset list")
@@ -106,9 +86,6 @@ def main() -> None:
     if args.seeds is not None:
         cfg["seeds_override"] = args.seeds
     root = Path(args.root)
-    if args.stage == "posterior":
-        run_posterior(cfg, root, args.dry_run)
-        return
 
     jobs = expand_jobs(cfg, args.stage)
     if args.env:

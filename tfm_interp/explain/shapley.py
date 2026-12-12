@@ -1,7 +1,7 @@
 """Shapley values from a batched game, computed with shapiq.
 
-The game is evaluated once on a coalition set shared by all explained instances (and all
-EpICL posterior draws). shapiq then computes each instance's SVs from those stored values:
+The game is evaluated once on a coalition set shared by all explained instances.
+shapiq then computes each instance's SVs from those stored values:
 
 - d <= exact_max_players: shapiq.ExactComputer on all 2^d coalitions.
 - otherwise: shapiq.KernelSHAP with a fixed budget and seed. Its coalition sample is

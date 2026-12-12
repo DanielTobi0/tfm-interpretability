@@ -21,10 +21,3 @@ stages:
     models: [tabpfn-3.5, tabicl-v2]
     zeroshot_also: [tabicl-v2]   # needs a zero-shot baseline too (not in the top 10)
     finetune_kwargs: {}
-
-posterior:           # RQ3 (regression datasets only)
-  n_background: 16
-  n_draws: 500
-  exact_max_players: 8
-  budget: 400
-  max_joint_rows: 8192

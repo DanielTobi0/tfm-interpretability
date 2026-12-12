@@ -134,30 +134,5 @@
       0.897601884920635
     ],
     "cross_zs_vs_ft_wilcoxon_p": 0.4697265625
-  },
-  "rq3": {
-    "share_inside_all": [
-      0.9481388888888889,
-      0.921971875,
-      0.9741538194444445
-    ],
-    "share_inside_by_dataset": {
-      "airfoil_self_noise": 0.9902500000000001,
-      "concrete_compressive_strength": 0.999375,
-      "healthcare_insurance_expenses": 0.8547916666666666
-    },
-    "ci_width_mean_by_dataset": {
-      "airfoil_self_noise": 0.2942717358713844,
-      "concrete_compressive_strength": 0.32627274363860637,
-      "healthcare_insurance_expenses": 0.09180359833536385
-    },
-    "mean_function_inside_ci": 1.0,
-    "share_features_sign_certain": 0.5915789473684211,
-    "spearman_cross_sd_vs_ci_width": 0.8940092623517123,
-    "mean_ratio_cross_sd_to_ci_width": 0.08751725570083745,
-    "share_instances_top1_prob_ge_0.9": 0.6733333333333333,
-    "epicl_top1_prob_when_models_agree": 0.9220746268656715,
-    "epicl_top1_prob_when_models_disagree": 0.5931250000000001,
-    "corr_kumo_sv_vs_epicl_post_mean": 0.998612996001178
   }
 }

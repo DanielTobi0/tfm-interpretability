@@ -1,6 +1,6 @@
 # Budget run (~$12 of Vast.ai credit): 6 small datasets (<= 9 features, exact Shapley),
 # all 8 study models, 2 seeds for RQ1, 1 seed for the context-subsample noise floor,
-# RQ2 and RQ3. Datasets can be added later; finished jobs are never rerun.
+# and RQ2. Datasets can be added later; finished jobs are never rerun.
 
 datasets_file: configs/datasets_reduced.yaml
 folds: [0]
@@ -24,11 +24,3 @@ stages:
     zeroshot_also: [tabicl-v2]
     finetune_kwargs: {}
     seeds: [0]
-
-posterior:           # RQ3 (regression datasets only)
-  n_background: 16
-  n_draws: 500
-  exact_max_players: 8
-  budget: 400
-  max_joint_rows: 8192
-  seeds: [0]

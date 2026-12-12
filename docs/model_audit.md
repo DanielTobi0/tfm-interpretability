@@ -38,14 +38,13 @@ Kumo-Tabular M/S and Seldon-Mini are the other variants in the top 10. They are 
    - So RQ2 is planned with **TabPFN-3.5 + TabICLv2** (and TabPFN-3 if useful). Cross-TFM convergence after fine-tuning is then measured over these models, and their fine-tuned SVs are also compared with the zero-shot SVs of the other top-10 models.
    - Lattice's "episodic fine-tuning" gets re-checked in the pilot.
 2. **Two environments.** LimiX pins `torch==2.9.1`, while Causilo needs torch ≥2.13.
-   - `envs/main`: Python 3.12 with current torch. It holds all other models and EpICL.
+   - `envs/main`: Python 3.12 with current torch. It holds all other models.
    - `envs/limix`: Python 3.12 with torch 2.9.1.
 3. **Tokens needed on Vast.ai:**
    - `HF_TOKEN`, after accepting the Seldon / Seldon-Mini licenses on HF.
    - `TABPFN_TOKEN`, after accepting the Prior Labs license.
 
    Both have to be done by you in a browser. They are never stored in the repo.
-4. **RQ3 (EpICL)** uses the Kumo-Tabular trunk, which is already in the study set. That pairs EpICL directly with Kumo-Tabular's point SVs.
 
 ## Sources
 - Leaderboard: https://huggingface.co/spaces/TabArena/leaderboard (CSV files under `data/entrants_models/...`)
@@ -60,4 +59,3 @@ Kumo-Tabular M/S and Seldon-Mini are the other variants in the top 10. They are 
 - TabFM: https://github.com/google-research/tabfm
 - TabICL: https://github.com/soda-inria/tabicl
 - TabDPT: https://github.com/layer6ai-labs/TabDPT-inference
-- EpICL: https://github.com/ElSacho/EpICL, https://arxiv.org/abs/2612.04473

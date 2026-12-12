@@ -74,21 +74,6 @@ def table_rq1(pairs: pd.DataFrame, floor: pd.DataFrame, path: Path) -> None:
     print("table", path.name)
 
 
-def table_rq3(cov: pd.DataFrame, post: pd.DataFrame, path: Path) -> None:
-    models = [m for m in TOP if m in set(cov.model)]
-    rows = []
-    for ds, grp in cov.groupby("dataset"):
-        c = grp.set_index("model").share_inside_ci
-        width = post[post.dataset == ds].sv_ci_width.mean()
-        rows.append(" & ".join([ds.replace("_", r"\_"), fmt(width)]
-                               + [fmt(c.get(m, np.nan)) for m in models]) + r" \\")
-    head = ("\\begin{tabular}{lc" + "c" * len(models) + "}\n\\toprule\n"
-            "Dataset & CI width & " + " & ".join(plots.short(m) for m in models)
-            + r" \\" "\n\\midrule\n")
-    path.write_text(head + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
-    print("table", path.name)
-
-
 def consensus_scores(pairs: pd.DataFrame, metric: str = "spearman") -> pd.DataFrame:
     """Per (dataset, game) block: each model's mean local agreement with all other models."""
     local = pairs[pairs.level == "local"]
@@ -133,43 +118,6 @@ def rq1_stats(pairs: pd.DataFrame, floor: pd.DataFrame) -> dict:
             res = wilcoxon(q, f)
             out[f"cross_vs_floor_{src}"] = {"blocks_cross_below_floor": int((q < f).sum()),
                                             "n_blocks": int(len(q)), "wilcoxon_p": float(res.pvalue)}
-    return out
-
-
-def rq3_spread(sv: pd.DataFrame, post: pd.DataFrame) -> pd.DataFrame:
-    """Cross-model sd of zero-shot imputation SVs per (dataset, instance, feature), joined to
-    the EpICL posterior summary of the same instance and feature."""
-    z = sv[(sv.stage == "zeroshot") & (sv.game == "imputation") & sv.model.isin(TOP)]
-    sd = z.groupby(["dataset", "instance_id", "feature"]).sv.std().rename("cross_sd").reset_index()
-    return sd.merge(post, on=["dataset", "instance_id", "feature"])
-
-
-def rq3_stats(cov: pd.DataFrame, post: pd.DataFrame, spread: pd.DataFrame,
-              sv: pd.DataFrame) -> dict:
-    from scipy.stats import spearmanr
-
-    out = {"share_inside_all": bootstrap_ci(cov.share_inside_ci.values),
-           "share_inside_by_dataset": cov.groupby("dataset").share_inside_ci.mean().to_dict(),
-           "ci_width_mean_by_dataset": post.groupby("dataset").sv_ci_width.mean().to_dict(),
-           "mean_function_inside_ci": float(((post.sv_mean_function >= post.sv_ci_lo)
-                                             & (post.sv_mean_function <= post.sv_ci_hi)).mean()),
-           "share_features_sign_certain": float(((post.sv_ci_lo > 0) | (post.sv_ci_hi < 0)).mean())}
-    if not spread.empty:
-        out["spearman_cross_sd_vs_ci_width"] = float(spearmanr(spread.cross_sd,
-                                                              spread.sv_ci_width)[0])
-        out["mean_ratio_cross_sd_to_ci_width"] = float((spread.cross_sd / spread.sv_ci_width).mean())
-    pmax = post.groupby(["dataset", "instance_id"]).p_top1.max()
-    out["share_instances_top1_prob_ge_0.9"] = float(pmax.ge(0.9).mean())
-    z = sv[(sv.stage == "zeroshot") & (sv.game == "imputation") & sv.model.isin(TOP) & (sv.seed == 0)]
-    z = z.assign(a=z.sv.abs())
-    top = z.loc[z.groupby(["dataset", "model", "instance_id"]).a.idxmax()]
-    agree = top.groupby(["dataset", "instance_id"]).feature.nunique().eq(1).rename("agree")
-    j = pd.concat([agree, pmax.rename("pmax")], axis=1).dropna()
-    out["epicl_top1_prob_when_models_agree"] = float(j[j.agree].pmax.mean())
-    out["epicl_top1_prob_when_models_disagree"] = float(j[~j.agree.astype(bool)].pmax.mean())
-    k = sv[(sv.model == "kumo-tabular-l") & (sv.stage == "zeroshot") & (sv.game == "imputation")
-           & (sv.seed == 0)].merge(post, on=["dataset", "instance_id", "feature"])
-    out["corr_kumo_sv_vs_epicl_post_mean"] = float(np.corrcoef(k.sv, k.sv_post_mean)[0, 1])
     return out
 
 
@@ -221,17 +169,6 @@ def main() -> None:
         zb = cross_zs[(cross_zs.level == "local") & (cross_zs.seed == 0)]             .groupby(["dataset", "game"]).spearman.mean()
         fb = cross_ft[cross_ft.level == "local"].groupby(["dataset", "game"]).spearman.mean()
         stats["rq2"]["cross_zs_vs_ft_wilcoxon_p"] = float(wilcoxon(zb, fb.reindex(zb.index)).pvalue)
-
-    cov = read(a / "rq3_coverage.csv")
-    post_path = a / "posterior_all.parquet"
-    if not cov.empty and post_path.exists():
-        post = pd.read_parquet(post_path)
-        cov = cov[cov.model.isin(TOP)]
-        spread = rq3_spread(sv, post) if sv_path.exists() else pd.DataFrame()
-        save(plots.fig_posterior, figs / "rq3_posterior", spread, cov)
-        table_rq3(cov, post, tabs / "rq3_coverage.tex")
-        stats["rq3"] = rq3_stats(cov, post, spread, sv)
-
 
     (a / "stats.json").write_text(json.dumps(stats, indent=2, default=float))
     print(json.dumps(stats, indent=1, default=float)[:3000])
